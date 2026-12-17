@@ -33,3 +33,7 @@ node_modules/
 home/.zshenv
 *.env
 .env
+
+# Tool-generated backups/locks
+*.screenpipe-backup-*
+*.screenpipe.lock

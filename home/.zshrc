@@ -133,9 +133,6 @@ export PATH="$HOME/.codeium/windsurf/bin:$PATH"
 # Initialize starship prompt
 eval "$(starship init zsh)"
 
-# bun completions
-[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
-
 # Initialize zoxide (must be at the end of .zshrc)
 if command -v zoxide &> /dev/null; then
   export _ZO_DOCTOR=0
@@ -151,12 +148,27 @@ SYMODITI_AC_ZSH_SETUP_PATH="$HOME/Library/Caches/symoditi/autocomplete/zsh_setup
 alias claude-backup='CLAUDE_CONFIG_DIR=$HOME/.claude-backup claude'
 alias claude-work='CLAUDE_CONFIG_DIR=$HOME/.claude claude'
 
-# Composio CLI
-export COMPOSIO_INSTALL_DIR="$HOME/.composio"
-export PATH="$COMPOSIO_INSTALL_DIR:$PATH"
+# Claude Code via clother: GLM through Experiential Labs (clother profile "explab")
+# See also clncc in ~/.functions for a customization-free session.
+alias cglm='CLAUDE_CODE_MAX_CONTEXT_TOKENS=400000 clother-custom explab --yolo'
+
+# Google Workspace CLI
 export GOOGLE_WORKSPACE_CLI_KEYRING_BACKEND=file
 
 # GAM (Google Workspace admin), macOS install path
 if [[ "$OSTYPE" == darwin* ]]; then
   alias gam="$HOME/bin/gam7/gam"
 fi
+
+# opencode
+export PATH="$HOME/.opencode/bin:$PATH"
+
+# LM Studio CLI (lms)
+export PATH="$PATH:$HOME/.lmstudio/bin"
+
+# ~/.local/bin goes first: claude/clother shims, Composio, Antigravity (agy).
+# Installers (Composio, Antigravity) may append this line again; it is already here.
+export PATH="$HOME/.local/bin:$PATH"
+
+# Drop duplicate PATH entries, keeping the first (highest-priority) occurrence
+typeset -U path

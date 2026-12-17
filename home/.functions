@@ -133,12 +133,12 @@ function b64decode() {
   fi
 }
 
-# clncc — "clean" Claude Code: no CLAUDE.md, skills, plugins, hooks, MCP, auto-memory
-#   clncc              → Claude (subscription) in a fresh empty dir under /tmp
-#   clncc ~/some/dir   → Claude in that dir (created if missing)
-#   clncc -g [dir]     → same, via GLM (clother profile "explab")
-#   extra args go to claude:  clncc -g . --model sonnet
-function clncc() (
+# ccln — "clean" Claude Code: no CLAUDE.md, skills, plugins, hooks, MCP, auto-memory
+#   ccln              → Claude (subscription) in a fresh empty dir under /tmp
+#   ccln ~/some/dir   → Claude in that dir (created if missing)
+#   ccln -g [dir]     → same, via GLM (clother profile "explab")
+#   extra args go to claude:  ccln -g . --model sonnet
+function ccln() (
 	local launcher=(clother-native)
 	local extra=()
 	if [ "$1" = "-g" ] || [ "$1" = "--glm" ]; then
@@ -154,10 +154,10 @@ function clncc() (
 		dir="$(cd "$1" && pwd -P)" || return
 		shift
 	else
-		dir="$(mktemp -d /tmp/clncc.XXXXXX)" || return
+		dir="$(mktemp -d /tmp/ccln.XXXXXX)" || return
 	fi
 	cd "$dir" || return
-	printf '\033[90mclncc → %s (%s)\033[0m\n' "$dir" "${launcher[*]}"
+	printf '\033[90mccln → %s (%s)\033[0m\n' "$dir" "${launcher[*]}"
 
 	CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 \
 	CLAUDE_CODE_SKIP_PROMPT_HISTORY=1 \

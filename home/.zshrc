@@ -149,7 +149,7 @@ alias claude-backup='CLAUDE_CONFIG_DIR=$HOME/.claude-backup claude'
 alias claude-work='CLAUDE_CONFIG_DIR=$HOME/.claude claude'
 
 # Claude Code via clother: GLM through Experiential Labs (clother profile "explab")
-# See also clncc in ~/.functions for a customization-free session.
+# See also ccln in ~/.functions for a customization-free session.
 alias cglm='CLAUDE_CODE_MAX_CONTEXT_TOKENS=400000 clother-custom explab --yolo'
 
 # Google Workspace CLI

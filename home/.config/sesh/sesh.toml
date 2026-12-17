@@ -1,0 +1,27 @@
+# Sesh Configuration
+# https://github.com/joshmedeski/sesh
+
+# Directories to ignore when listing sessions
+blacklist = [
+  "node_modules",
+  ".git",
+  "dist",
+  "build",
+  ".next",
+  ".cache",
+  "vendor",
+  "__pycache__",
+  ".venv",
+  ".Trash"
+]
+
+# Number of characters to show for directory names
+# Shorter names are easier to scan in fzf
+dir_length = 2
+
+# Order in which session sources appear
+# First items appear at the top of the list
+sort_order = [
+  "tmux",      # Active tmux sessions first
+  "zoxide",    # Then frequently visited directories
+]
